@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#42 Game Engine Lab — Advanced | TOUSI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Game Engine Lab logo"><rect x="6" y="6" width="52" height="52" rx="10" fill="#211d18" stroke="#ffc93c" stroke-width="3"/><circle cx="24" cy="22" r="7" fill="#ff6b4a"/><circle cx="42" cy="34" r="5" fill="#5fd68a"/><rect x="14" y="48" width="36" height="6" rx="3" fill="#ffc93c"/><path d="M24 32v8M42 42v3" stroke="#f2ead9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+<div><h1>#42 <span>Game Engine Lab</span></h1><p class="sub">A real mini engine — ECS, fixed-timestep loop, physics, particles — with a playable game built on top of it.</p></div>
+<div class="badge">ADVANCED</div>
+</header>
+<main>
+<section class="card">
+<div class="hud"><span>Score <b id="hudScore">0</b></span><span>Lives <b id="hudLives">3</b></span><span>Best <b id="hudBest">0</b></span><span id="hudState">Move mouse or Left/Right arrow keys to catch the falling orbs. Gold = 50.</span></div>
+<canvas id="game" width="800" height="500" aria-label="Game canvas. Move the paddle with mouse or arrow keys to catch falling orbs."></canvas>
+<div class="stats">
+<div class="stat"><b id="stFps">0</b><span>FPS</span></div>
+<div class="stat"><b id="stFrame">0 ms</b><span>Frame time</span></div>
+<div class="stat"><b id="stEntities">0</b><span>Entities</span></div>
+<div class="stat"><b id="stSteps">0</b><span>Physics steps</span></div>
+</div>
+<div class="row" style="margin-top:14px">
+<button id="pauseBtn" type="button">Pause</button>
+<button id="stepBtn" class="ghost" type="button">Step 1 frame</button>
+<button id="resetBtn" class="ghost" type="button">Reset game</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Engine controls</h2>
+<label for="loopSel">Game loop</label>
+<select id="loopSel"><option value="fixed" selected>Fixed timestep (60 Hz physics, accumulator)</option><option value="variable">Variable timestep (raw frame dt)</option></select>
+<label for="gravRange">Gravity: <span id="gravVal">900</span> px/s²</label>
+<input type="range" id="gravRange" min="0" max="2000" step="50" value="900">
+<label for="spawnRange">Orb spawn interval: <span id="spawnVal">1100</span> ms</label>
+<input type="range" id="spawnRange" min="300" max="3000" step="100" value="1100">
+<label for="burstCount">Spawn bouncing balls (1–50)</label>
+<div class="row"><input id="burstCount" type="number" value="8" min="1" max="50" style="width:100px">
+<button id="burstBtn" type="button">Spawn balls</button>
+<button id="particleBtn" class="ghost" type="button">Particle burst</button></div>
+<div class="err" id="errBox" role="alert"></div>
+<h2 style="margin-top:22px">Entity inspector</h2>
+<div id="entityList" aria-label="Entity list"></div>
+<pre id="inspector" style="margin-top:10px">Select an entity to inspect its components.</pre>
+<div class="row" style="margin-top:10px"><button id="deleteBtn" class="ghost small" type="button">Delete selected entity</button></div>
+<p class="note" style="margin-top:12px">Systems run in order each step: Input -> Spawner -> Physics (gravity, integrate, AABB collision, bounce) -> Particles -> Lifetime -> Render. The game (paddle, orbs, score) is just entities + components on this engine.</p>
+</section>
+</main>
+<footer><span>TOUSI Advanced · Project #42</span><span>Built by MITHAIGHAR TOUFIQ</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
