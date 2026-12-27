@@ -1,3 +1,42 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050807,50:0a2e22,100:2dffb3&height=220&section=header&text=42%20GAME%20ENGINE%20LAB%20%E2%80%94%20ADVANCED&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Small%20game%20engine%20with%20ECS&descAlignY=60&descSize=16" width="100%"/>
+
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2200&pause=600&color=2DFFB3&center=true&vCenter=true&width=760&lines=Game%20loop%2C%20two%20modes;Variable%20timestep%3A%20one%20step%20per%20rendered%20frame%20using%20the%20raw;Input%20%E2%80%94%20mouse%20move%20and%20touch%20drag%20steer%20the%20paddle%20%28smooth%20f)](https://github.com/mithaighar-toufiq/042-game-engine-lab)
+
+![Language](https://img.shields.io/badge/Web-2dffb3?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/mithaighar-toufiq/042-game-engine-lab?style=for-the-badge&color=ffd700)
+![Built by](https://img.shields.io/badge/Built%20by-MITHAIGHAR%20TOUFIQ-black?style=for-the-badge)
+
+</div>
+
+---
+
+Small game engine with ECS
+
+## Features
+
+| Feature | Details |
+|---|---|
+| **Feature** | Game loop, two modes |
+| **Variable timestep** | Variable timestep: one step per rendered frame using the raw frame dt (clamped). Switch live and compare. |
+| **Feature** | Input — mouse move and touch drag steer the paddle (smooth follow), arrow keys / A / D move it directly, Space pauses. |
+| **Feature** | Spawn controls — spawn 1–50 bouncing physics balls (validated input with a clear error outside that range), manual particle burst. |
+| **Feature** | Performance stats — FPS and frame time (exponential moving averages), live entity count, total physics steps. |
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[User] --> B[42 Game Engine Lab — Advanced]
+    B --> C[Core Features]
+    C --> D[Result]
+```
+
+---
+
+## Project Details
+
 # #42 Game Engine Lab — Advanced
 
 A small but real **game engine** in one page — entity-component system, fixed/variable game loop, physics, particles, input — with a playable catch game built entirely on top of it, plus an entity inspector and live performance stats.
@@ -48,3 +87,15 @@ Vanilla HTML/CSS/JavaScript + Canvas 2D. No frameworks, no build step, no networ
 - Entity list in the inspector shows the first 80 entities to keep the DOM light during big particle bursts.
 
 Built by MITHAIGHAR TOUFIQ
+
+---
+
+<div align="center">
+
+### Built by MITHAIGHAR TOUFIQ
+
+Founder, TOUSI — Agentic AI Ecosystem
+
+[GitHub](https://github.com/mithaighar-toufiq) · [X](https://x.com/Toufiq_ts)
+
+</div>
